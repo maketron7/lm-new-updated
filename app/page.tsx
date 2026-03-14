@@ -86,8 +86,12 @@ function HeroSection() {
 
             <div className="flex flex-wrap gap-2 mb-5 animate-fade-in-up stagger-3">
               {statPills.map((stat, idx) => (
-                <span key={idx} className="px-4 py-1.5 rounded-full text-xs font-semibold"
-                  style={{ background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.2)", color: "#DC2626" }}>
+                <span key={idx} className="px-4 py-2 rounded-lg text-xs font-semibold backdrop-blur-sm transition-all hover:scale-105"
+                  style={{ 
+                    background: "linear-gradient(135deg, rgba(0,102,204,0.12), rgba(0,168,107,0.08))", 
+                    border: "1px solid rgba(0,102,204,0.25)", 
+                    color: "#0F172A"
+                  }}>
                   {stat}
                 </span>
               ))}

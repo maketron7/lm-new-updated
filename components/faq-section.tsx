@@ -51,40 +51,42 @@ export function FAQSection() {
   }
 
   return (
-    <section ref={ref} id="faq" className="py-8 lg:py-12 px-4 lg:px-6" style={{ background: "#FFFFFF" }}>
+    <section ref={ref} id="faq" className="py-12 lg:py-16 px-4 lg:px-6" style={{ background: "#F8FAFC" }}>
       <div className="w-full max-w-[900px] mx-auto">
-        <div className={`text-center mb-6 transition-all duration-700 ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <div className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase mb-3"
-            style={{ background: "rgba(0,102,204,0.1)", border: "1px solid rgba(0,102,204,0.25)", color: "#0066CC" }}>
-            FAQ
+        <div className={`text-center mb-10 transition-all duration-700 ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <div className="inline-flex items-center px-4 py-1.5 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase mb-4" style={{ background: "linear-gradient(90deg, rgba(0,102,204,0.15), rgba(0,168,107,0.1))", border: "1px solid rgba(0,102,204,0.2)", color: "#0066CC" }}>
+            ✓ Frequently Asked Questions
           </div>
-          <h2 className="text-[26px] lg:text-[40px] font-bold leading-tight" style={{ color: "#0F172A" }}>
-            Every Question <span className="text-[#0066CC]">Answered</span>
+          <h2 className="text-[28px] lg:text-[44px] font-bold leading-tight text-balance" style={{ color: "#0F172A" }}>
+            Got Questions? <span className="text-[#0066CC]">We've Got Answers.</span>
           </h2>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-6">
           {faqGroups.map((group, groupIdx) => (
             <div key={groupIdx} className={`transition-all duration-500 ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
               style={{ transitionDelay: `${groupIdx * 100}ms` }}>
-              <span className="text-[11px] font-bold tracking-[0.12em] uppercase block mb-2" style={{ color: "#0066CC" }}>{group.label}</span>
-              <div className="rounded-xl overflow-hidden" style={{ border: "1px solid #E2E8F0", background: "#FFFFFF" }}>
+              <div className="inline-flex items-center gap-2 mb-4">
+                <div className="w-1.5 h-1.5 rounded-full" style={{ background: "#0066CC" }} />
+                <span className="text-[12px] font-bold tracking-[0.08em] uppercase" style={{ color: "#0066CC" }}>{group.label}</span>
+              </div>
+              <div className="rounded-2xl overflow-hidden" style={{ background: "#FFFFFF", boxShadow: "0 2px 12px rgba(15,23,42,0.06)" }}>
                 {group.items.map((item, itemIdx) => {
                   const id = `${groupIdx}-${itemIdx}`
                   const isOpen = openItems.has(id)
                   
                   return (
-                    <div key={id} style={{ borderTop: itemIdx > 0 ? "1px solid #E2E8F0" : "none" }}>
-                      <button onClick={() => toggleItem(id)} className="w-full py-3 px-4 flex items-center justify-between text-left group">
-                        <span className="text-sm font-semibold transition-all pr-3" style={{ color: isOpen ? "#0066CC" : "#0F172A" }}>{item.question}</span>
-                        <span className={`faq-plus-btn flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center ${isOpen ? 'open' : ''}`}
-                          style={{ background: isOpen ? "#0066CC" : "#F1F5F9", boxShadow: isOpen ? "0 4px 15px rgba(0,102,204,0.4)" : "none" }}>
-                          <Plus className="w-3.5 h-3.5" style={{ color: isOpen ? "#FFFFFF" : "#64748B" }} />
+                    <div key={id} style={{ borderBottom: itemIdx < group.items.length - 1 ? "1px solid #F1F5F9" : "none" }}>
+                      <button onClick={() => toggleItem(id)} className="w-full py-4 px-5 lg:px-6 flex items-center justify-between text-left group hover:bg-[#F8FAFC] transition-colors">
+                        <span className="text-sm lg:text-base font-semibold transition-all pr-3 flex-1" style={{ color: isOpen ? "#0066CC" : "#0F172A" }}>{item.question}</span>
+                        <span className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${isOpen ? 'scale-110' : ''}`}
+                          style={{ background: isOpen ? "linear-gradient(135deg, #0066CC, #0088AA)" : "#F1F5F9", boxShadow: isOpen ? "0 4px 16px rgba(0,102,204,0.3)" : "none" }}>
+                          <Plus className="w-4 h-4" style={{ color: isOpen ? "#FFFFFF" : "#64748B", transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)', transition: 'transform 300ms' }} />
                         </span>
                       </button>
-                      <div className="overflow-hidden transition-all duration-400 ease-out" style={{ maxHeight: isOpen ? "200px" : "0px", opacity: isOpen ? 1 : 0 }}>
-                        <div className="px-4 pb-3">
-                          <p className="text-[13px] leading-relaxed" style={{ color: "#475569" }}>{item.answer}</p>
+                      <div className="overflow-hidden transition-all duration-400 ease-out" style={{ maxHeight: isOpen ? "250px" : "0px", opacity: isOpen ? 1 : 0 }}>
+                        <div className="px-5 lg:px-6 pb-4" style={{ background: "linear-gradient(135deg, rgba(0,102,204,0.04), rgba(0,168,107,0.02))" }}>
+                          <p className="text-[13px] lg:text-sm leading-relaxed" style={{ color: "#475569" }}>{item.answer}</p>
                         </div>
                       </div>
                     </div>
